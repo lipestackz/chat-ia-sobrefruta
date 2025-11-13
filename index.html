@@ -1,0 +1,412 @@
+<!-- HTML original modificado apenas para alterar o tema das respostas -->
+<!-- Agora o assistente responde SOMENTE perguntas astronômicas ou sobre frutas -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Python - Assistente IA</title>
+    <style>
+/* --- NOVO ESTILO: Tema Astronomia --- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0b0f33, #02010f 60%, #000000);
+    color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 85vh;
+}
+
+.header {
+    background: linear-gradient(to right, #3d008a, #a200ff, #ff0095);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 3px solid #ffffff30;
+    color: #fff;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.python-logo {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.api-key-section {
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.api-key-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 1px solid #ffffff40;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.api-key-input:focus {
+    outline: none;
+    border-color: #ff74e6;
+    box-shadow: 0 0 0 3px rgba(255, 0, 200, 0.2);
+}
+
+.btn {
+    padding: 12px 20px;
+    background: linear-gradient(to right, #ff00bb, #8a00ff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: linear-gradient(to right, #ff31cd, #a74dff);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(255, 0, 200, 0.4);
+}
+
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    line-height: 1.5;
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: linear-gradient(to right, #ff9900, #ff5e00);
+    color: #fff;
+    border-bottom-right-radius: 5px;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid #ffffff30;
+    border-bottom-left-radius: 5px;
+}
+
+.warning-message {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.input-section {
+    padding: 20px;
+    background-color: rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    gap: 10px;
+}
+
+.message-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ffffff30;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.message-input:focus {
+    border-color: #ff74e6;
+    box-shadow: 0 0 0 3px rgba(255, 0, 200, 0.2);
+}
+
+.send-btn {
+    padding: 12px 20px;
+    background: linear-gradient(to right, #ff00c8, #7a00ff);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    background: linear-gradient(to right, #ff4bda, #ac39ff);
+    transform: translateY(-2px);
+}
+
+.info-section {
+    padding: 15px 20px;
+    background-color: rgba(0,0,0,0.3);
+    font-size: 0.85rem;
+    color: #fff;
+    text-align: center;
+}
+
+.code-block {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid #ffffff20;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: "Courier New", monospace;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .container { height: 95vh; }
+    .message { max-width: 90%; }
+    .header h1 { font-size: 1.5rem; }
+    .python-logo { font-size: 1.5rem; top: 18px; }
+}
+</style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Chatbot - Astronomia e Frutas</h1>
+        <p>Eu respondo somente sobre astronomia ou frutas 🍎✨</p>
+        <div class="python-logo">🌌</div>
+      </div>
+
+      <div class="chat-container">
+        <div class="api-key-section">
+          <div class="api-selector">
+            <label for="apiProvider">Selecione a API:</label>
+            <select id="apiProvider">
+              <option value="gemini">Google Gemini (Recomendado - Gratuito)</option>
+              <option value="deepseek">DeepSeek (Pode Requerer Pagamento)</option>
+            </select>
+          </div>
+          <div class="api-key-form">
+            <input type="password" class="api-key-input" placeholder="Digite sua chave da API..." id="apiKey" />
+            <button class="btn" id="saveApiKey">Salvar Chave</button>
+          </div>
+          <div class="api-info" id="apiInfo"></div>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+          <div class="message bot-message">
+            Olá! Agora eu só respondo perguntas sobre astronomia ou frutas. 🌌🍎
+            Pergunte sobre planetas, estrelas, galáxias ou qualquer fruta!
+          </div>
+        </div>
+
+        <div class="input-section">
+          <input type="text" class="message-input" placeholder="Digite sua pergunta..." id="messageInput" disabled />
+          <button class="send-btn" id="sendMessage" disabled>Enviar</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const messageInput = document.getElementById("messageInput");
+        const sendMessageBtn = document.getElementById("sendMessage");
+        const chatBox = document.getElementById("chatBox");
+        const apiKeyInput = document.getElementById("apiKey");
+        const saveApiKeyBtn = document.getElementById("saveApiKey");
+        const apiProviderSelect = document.getElementById("apiProvider");
+        const apiInfo = document.getElementById("apiInfo");
+
+        let apiKey = "";
+        let apiProvider = "gemini";
+        let isProcessing = false;
+
+        apiProviderSelect.addEventListener("change", function () {
+          apiProvider = this.value;
+          updateApiInfo();
+        });
+
+        function updateApiInfo() {
+          apiInfo.innerHTML =
+            apiProvider === "gemini"
+              ? 'Para Google Gemini: Obtenha uma chave gratuita em <a href="https://aistudio.google.com/app/apikey">Google AI Studio</a>'
+              : 'Para DeepSeek: Obtenha uma chave em <a href="https://platform.deepseek.com/api_keys">DeepSeek Platform</a>';
+        }
+
+        updateApiInfo();
+
+        saveApiKeyBtn.addEventListener("click", () => {
+          apiKey = apiKeyInput.value.trim();
+          if (!apiKey) return addMsg("Digite uma chave válida.", "warning");
+
+          apiKeyInput.disabled = true;
+          saveApiKeyBtn.disabled = true;
+          apiProviderSelect.disabled = true;
+
+          messageInput.disabled = false;
+          sendMessageBtn.disabled = false;
+
+          addMsg("Chave salva! Agora pergunte sobre astronomia ou frutas.", "bot");
+        });
+
+        sendMessageBtn.addEventListener("click", sendMessage);
+        messageInput.addEventListener("keypress", e => e.key === "Enter" && sendMessage());
+
+        function isAllowedTopic(msg) {
+          const astro = ["estrela", "planeta", "galax", "cosmo", "universo", "buraco negro", "lua", "sol", "astronomia", "via lactea"];
+          const frutas = ["maçã", "banana", "laranja", "uva", "fruta", "manga", "pera", "melancia", "abacaxi"];
+
+          const low = msg.toLowerCase();
+
+          return astro.some(k => low.includes(k)) || frutas.some(k => low.includes(k));
+        }
+
+        async function sendMessage() {
+          const msg = messageInput.value.trim();
+          if (!msg || isProcessing) return;
+
+          if (!isAllowedTopic(msg)) {
+            addMsg("❗ Eu só posso responder sobre astronomia ou frutas.", "warning");
+            messageInput.value = "";
+            return;
+          }
+
+          addMsg(msg, "user");
+          messageInput.value = "";
+
+          addTyping();
+          await processQuestion(msg);
+        }
+
+        async function processQuestion(q) {
+          isProcessing = true;
+          sendMessageBtn.disabled = true;
+
+          try {
+            let r;
+            if (apiProvider === "gemini") r = await callGeminiAPI(q);
+            else r = await callDeepSeekAPI(q);
+
+            removeTyping();
+            addMsg(r, "bot");
+          } catch (e) {
+            removeTyping();
+            addMsg("Erro ao processar: " + e.message, "error");
+          }
+
+          isProcessing = false;
+          sendMessageBtn.disabled = false;
+        }
+
+        async function callGeminiAPI(q) {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Você responde SOMENTE astronomia ou frutas. Pergunta: ${q}` }] }],
+              generationConfig: { temperature: 0.7 }
+            })
+          });
+
+          const data = await response.json();
+          return data.candidates?.[0]?.content?.parts?.[0]?.text || "Sem resposta.";
+        }
+
+        async function callDeepSeekAPI(q) {
+          const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+              model: "deepseek-chat",
+              messages: [
+                { role: "system", content: "Você só responde astronomia ou frutas." },
+                { role: "user", content: q }
+              ]
+            })
+          });
+
+          const data = await response.json();
+          return data.choices?.[0]?.message?.content || "Sem resposta.";
+        }
+
+        function addMsg(t, type) {
+          const d = document.createElement("div");
+          d.classList.add("message");
+          d.classList.add(type === "user" ? "user-message" : type === "bot" ? "bot-message" : type === "warning" ? "warning-message" : "error-message");
+          d.textContent = t;
+          chatBox.appendChild(d);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function addTyping() {
+          const d = document.createElement("div");
+          d.id = "typing";
+          d.textContent = "Digitando...";
+          d.classList.add("bot-message");
+          chatBox.appendChild(d);
+        }
+
+        function removeTyping() {
+          const d = document.getElementById("typing");
+          if (d) d.remove();
+        }
+      });
+    </script>
+  </body>
+</html>
